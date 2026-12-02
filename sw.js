@@ -1,86 +1,56 @@
-const CACHE_NAME = "ecopunkt-variant-25-v3";
+const VERSION = "v4"; // Обязательно поднимите версию, чтобы браузер увидел изменения
+const SCOPE = self.registration.scope;
+const CACHE_PREFIX = "ecopunkt-v25:";
+const CACHE_NAME = CACHE_PREFIX + VERSION;
 
-const FILES_TO_CACHE = [
-"./",
-"./index.html",
-"./catalog.html",
-"./form.html",
-"./style.css",
-"./catalog-page.js",
-"./catalog.js",
-"./form.js",
-"./manifest.webmanifest"
-];
+// Список файлов, которые ТОЧНО есть в вашем проекте
+const FILES = [
+    "./",
+    "./index.html",
+    "./catalog.html",
+    "./form.html",
+    "./style.css",
+    "./catalog-page.js",
+    "./catalog.js",
+    "./form.js",
+    "./manifest.webmanifest"
 ];
 
+// 1. Установка (скачиваем и сохраняем в кэш)
 self.addEventListener("install", (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME).then((cache) => {
-            return Promise.all(
-                FILES_TO_CACHE.map((file) => {
-                    return fetch(file, { cache: "no-cache" })
-                        .then((response) => {
-                            if (!response.ok) {
-                                throw new Error(`Файл не найден: ${file}`);
-                            }
-
-                            return cache.put(file, response);
-                        })
-                        .catch((error) => {
-                            console.error(error.message);
-                        });
-                })
-            );
+            const requests = FILES.map((path) => new Request(new URL(path, SCOPE)));
+            return cache.addAll(requests);
         })
     );
-
-    self.skipWaiting();
 });
 
+// 2. Активация (удаляем старые версии кэша)
 self.addEventListener("activate", (event) => {
     event.waitUntil(
-        caches.keys().then((cacheNames) => {
-            return Promise.all(
-                cacheNames
-                .filter((cacheName) => cacheName !== CACHE_NAME)
-                .map((cacheName) => caches.delete(cacheName))
-            );
+        caches.keys().then((names) => {
+            const promises = [];
+            for (let i = 0; i < names.length; i++) {
+                if (names[i].startsWith(CACHE_PREFIX) && names[i] !== CACHE_NAME) {
+                    promises.push(caches.delete(names[i]));
+                }
+            }
+            return Promise.all(promises);
         })
     );
-
-    self.clients.claim();
 });
 
+// 3. Перехват запросов (отдаем из кэша)
 self.addEventListener("fetch", (event) => {
-    if (event.request.method !== "GET") {
-        return;
-    }
+    if (event.request.method !== "GET" || !event.request.url.startsWith(SCOPE)) return;
 
     event.respondWith(
-        caches.match(event.request).then((cachedResponse) => {
-            if (cachedResponse) {
-                return cachedResponse;
+        caches.match(event.request).then((savedResponse) => {
+            if (savedResponse) {
+                return savedResponse;
             }
-
-            return fetch(event.request)
-                .then((networkResponse) => {
-                    return caches.open(CACHE_NAME).then((cache) => {
-                        cache.put(event.request, networkResponse.clone());
-                        return networkResponse;
-                    });
-                })
-                .catch(() => {
-                    if (event.request.mode === "navigate") {
-                        return caches.match("./index.html");
-                    }
-
-                    return new Response("Файл недоступен без интернета", {
-                        status: 503,
-                        headers: {
-                            "Content-Type": "text/plain; charset=utf-8"
-                        }
-                    });
-                });
+            return fetch(event.request);
         })
     );
 });
