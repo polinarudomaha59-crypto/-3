@@ -1,12 +1,16 @@
-const CACHE_NAME = "ecopunkt-variant-25-v2";
+const CACHE_NAME = "ecopunkt-variant-25-v3";
 
 const FILES_TO_CACHE = [
-    "./",
-    "./index.html",
-    "./catalog.html",
-    "./form.html",
-    "./style.css",
-    "./app.js"
+"./",
+"./index.html",
+"./catalog.html",
+"./form.html",
+"./style.css",
+"./catalog-page.js",
+"./catalog.js",
+"./form.js",
+"./manifest.webmanifest"
+];
 ];
 
 self.addEventListener("install", (event) => {
