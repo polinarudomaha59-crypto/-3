@@ -1,29 +1,31 @@
 // =====================================================================
-// 1. НАСТРОЙКИ ИЗ ПАРЫ 20 (поменяйте цифры, если у вас были другие)
+// 1. НАСТРОЙКИ (Цена за игру и доставка)
 // =====================================================================
-const unitValue = 500; // Цена за 1 единицу
-const extraValue = 100; // Добавка к заказу
+const unitValue = 1500; // Цена за 1 игру
+const extraValue = 300; // Доставка
 
-// Ваша функция getResult (готовая)
+// Функция расчета
 function getResult(quantityText, unitValue, extraValue) {
-    const quantity = Number(quantityText);
-
     // Проверка на пустоту
     if (quantityText.trim() === "") {
         return "Укажите количество";
     }
-    // Проверка на то, что ввели не число
+
+    const quantity = Number(quantityText);
+
+    // Проверка на число
     if (isNaN(quantity)) {
         return "Введите число";
     }
-    // Проверка на ноль, отрицательное или дробное число
+
+    // Проверка на положительное целое
     if (quantity <= 0 || !Number.isInteger(quantity)) {
         return "Нужно положительное целое количество";
     }
 
-    // Расчёт итоговой суммы
+    // Расчет
     const total = quantity * unitValue + extraValue;
-    return "Итог: " + total;
+    return "Итог: " + total + " руб.";
 }
 
 // =====================================================================
@@ -32,20 +34,22 @@ function getResult(quantityText, unitValue, extraValue) {
 const form = document.querySelector("#orderForm");
 const result = document.querySelector("#result");
 
-form.addEventListener("submit", function(event) {
-    // Отменяем перезагрузку страницы
-    event.preventDefault();
+// Очищаем старый результат при любом изменении в форме
+form.addEventListener("input", function() {
+    result.textContent = "";
+});
 
-    // Получаем количество (это строка)
+// Обработка отправки
+form.addEventListener("submit", function(event) {
+    event.preventDefault(); // Отменяем перезагрузку страницы
+
     const quantityText = document.querySelector("#quantity").value;
 
-    // Получаем выбранную позицию (берем .text, чтобы было название, а не item1)
     const select = document.querySelector("#item");
     const itemName = select.options[select.selectedIndex].text;
 
-    // Получаем сообщение от функции
     const message = getResult(quantityText, unitValue, extraValue);
 
-    // Выводим сообщение на страницу
+    // Выводим результат
     result.textContent = itemName + ". " + message;
 });

@@ -1,64 +1,108 @@
-const VERSION="v1";
-const CACHE_PREFIX="variant25-ecopunkt:";
-const CACHE_NAME=CACHE_PREFIX+VERSION;
-const FILES=[ "./",
-"./index.html",
-"./catalog.html",
-"./form.html",
-"./style.css",
-"./app.js",
-"./sw.js"];
-self.addEventListener("install", (event)=> {
-    event.waitUntil( caches.open(CACHE_NAME).then((cache)=> {
-        return cache.addAll(FILES);
-    }
-    ));
-    self.skipWaiting();
+/* Экопункт - оформление сайта*/
+
+:root {
+    --bg: #FFF4E8;
+    --text: #442D21;
+    --accent: #974414;
+    --accent-text: #ffffff;
 }
 
-);
-self.addEventListener("activate", (event)=> {
-    event.waitUntil( caches.keys().then((cacheNames)=> {
-        return Promise.all( cacheNames .filter((cacheName)=> {
-            return ( cacheName.startsWith(CACHE_PREFIX) && cacheName !==CACHE_NAME);
-        }
-        ) .map((cacheName)=> caches.delete(cacheName)));
-    }
-    ));
-    self.clients.claim();
+* {
+    box-sizing: border-box;
 }
 
-);
-self.addEventListener("fetch", (event)=> {
-    const request=event.request;
-    if (request.method !=="GET") {
-        return;
-    }
-    event.respondWith( caches.match(request).then((cachedResponse)=> {
-        if (cachedResponse) {
-            return cachedResponse;
-        }
-        return fetch(request) .then((networkResponse)=> {
-            return caches.open(CACHE_NAME).then((cache)=> {
-                cache.put(request, networkResponse.clone());
-                return networkResponse;
-            }
-            );
-        }
-        ) .catch(()=> {
-            if (request.mode==="navigate") {
-                return caches.match("./index.html");
-            }
-            return new Response( "Ресурс недоступен в автономном режиме", {
-                status: 503, headers: {
-                    "Content-Type": "text/plain; charset=utf-8"
-                }
-            }
-            );
-        }
-        );
-    }
-    ));
+body {
+    margin: 0;
+    padding: 0 16px 40px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
 }
 
-);
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+nav a {
+    display: inline-block;
+    padding- 10px 18px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    borzer-radius: 8px;
+}
+
+nav a:hover {
+    background: #71320f;
+}
+
+.hero {
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+section {
+    margin-bottom: 24px;
+}
+
+.card,
+.product-card {
+    background: var(--accent);
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(68, 45, 33, 0.10);
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    borzer-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #71320f;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 16px;
+    borzer: 1px solid #c9a98e;
+    borzer-radius: 8px;
+    font: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    borzer-radius: 8px;
+}
+
+footer {
+    margin-top: 40px;
+    padding: 20px 0;
+    borzer-top: 1px solid #c9a98e;
+}

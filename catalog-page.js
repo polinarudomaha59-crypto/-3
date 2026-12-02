@@ -1,28 +1,28 @@
 // ==========================================
-// 1. ВАШИ ДАННЫЕ (массив из пары 21)
+// 1. ДАННЫЕ (Настольные игры)
 // ==========================================
 const catalog = [{
         position: 1,
-        name: "Карточка 1",
-        specs: "Характеристика 1",
-        description: "Описание первой карточки"
+        name: "Настольная игра 'Каркассон'",
+        specs: "Стратегия · 2-5 игроков",
+        description: "Классическая игра о построении средневековых городов"
     },
     {
         position: 2,
-        name: "Карточка 2",
-        specs: "Характеристика 2",
-        description: "Описание второй карточки"
+        name: "Настольная игра 'Колонизаторы'",
+        specs: "Стратегия · 3-4 игрока",
+        description: "Торгуйте и стройте поселения на необитаемом острове"
     },
     {
         position: 3,
-        name: "Карточка 3",
-        specs: "Характеристика 3",
-        description: "Описание третьей карточки"
+        name: "Настольная игра 'Диксит'",
+        specs: "Ассоциации · 3-6 игроков",
+        description: "Игра на воображение и ассоциативное мышление"
     }
 ];
 
 // ==========================================
-// 2. ВАША ФУНКЦИЯ (из пары 22)
+// 2. ФУНКЦИЯ ПОИСКА
 // ==========================================
 function filterByText(items, query) {
     const normalized = query.trim().toLowerCase();
@@ -33,17 +33,15 @@ function filterByText(items, query) {
 }
 
 // ==========================================
-// 3. ЛОГИКА ВЫВОДА КАТАЛОГА
+// 3. ЛОГИКА ВЫВОДА
 // ==========================================
 const catalogList = document.querySelector("#catalog-list");
 const statusText = document.querySelector("#status");
 const searchInput = document.querySelector("#search");
 
 function renderCatalog(items) {
-    // Очищаем старые карточки
     catalogList.replaceChildren();
 
-    // Создаем новые карточки
     for (const item of items) {
         const card = document.createElement("article");
         card.className = "card";
@@ -57,12 +55,10 @@ function renderCatalog(items) {
         const description = document.createElement("p");
         description.textContent = item.description;
 
-        // Собираем карточку
         card.append(title, specs, description);
         catalogList.append(card);
     }
 
-    // Обновляем счетчик
     if (items.length === 0) {
         statusText.textContent = "Ничего не найдено";
     } else {
@@ -71,13 +67,23 @@ function renderCatalog(items) {
 }
 
 // ==========================================
-// 4. ЗАПУСК И ОБРАБОТКА ПОИСКА
+// 4. ВОССТАНОВЛЕНИЕ ПОИСКА И ЗАПУСК
 // ==========================================
-// Первый вывод при загрузке страницы
-renderCatalog(catalog);
+// Проверяем, есть ли сохраненный запрос в localStorage
+const savedQuery = localStorage.getItem("catalogSearchQuery");
+if (savedQuery !== null) {
+    searchInput.value = savedQuery;
+    renderCatalog(filterByText(catalog, savedQuery));
+} else {
+    renderCatalog(catalog);
+}
 
-// Слушаем ввод в поле поиска
+// Обработчик ввода в поиск
 searchInput.addEventListener("input", function() {
-    const found = filterByText(catalog, searchInput.value);
+    const query = searchInput.value;
+    // Сохраняем запрос
+    localStorage.setItem("catalogSearchQuery", query);
+    // Фильтруем и выводим
+    const found = filterByText(catalog, query);
     renderCatalog(found);
 });
