@@ -1,89 +1,49 @@
-// ==========================================
-// 1. ДАННЫЕ (Настольные игры)
-// ==========================================
-const catalog = [{
-        position: 1,
-        name: "Настольная игра 'Каркассон'",
-        specs: "Стратегия · 2-5 игроков",
-        description: "Классическая игра о построении средневековых городов"
-    },
-    {
-        position: 2,
-        name: "Настольная игра 'Колонизаторы'",
-        specs: "Стратегия · 3-4 игрока",
-        description: "Торгуйте и стройте поселения на необитаемом острове"
-    },
-    {
-        position: 3,
-        name: "Настольная игра 'Диксит'",
-        specs: "Ассоциации · 3-6 игроков",
-        description: "Игра на воображение и ассоциативное мышление"
-    }
+const catalog = [
+    { name: "Пластик", specs: "Пластиковые бутылки, канистры и упаковка.", desc: "Контейнер: жёлтый" },
+    { name: "Бумага и картон", specs: "Газеты, журналы, коробки и чистый картон.", desc: "Контейнер: синий" },
+    { name: "Стекло", specs: "Стеклянные бутылки и банки без остатков пищи.", desc: "Контейнер: зелёный" },
+    { name: "Металл", specs: "Алюминиевые банки, металлические крышки и детали.", desc: "Контейнер: серый" },
+    { name: "Батарейки", specs: "Использованные батарейки и небольшие аккумуляторы.", desc: "Специальный контейнер" }
 ];
 
-// ==========================================
-// 2. ФУНКЦИЯ ПОИСКА
-// ==========================================
-function filterByText(items, query) {
-    const normalized = query.trim().toLowerCase();
-    if (normalized === "") {
-        return items;
-    }
-    return items.filter(item => item.name.toLowerCase().includes(normalized));
-}
-
-// ==========================================
-// 3. ЛОГИКА ВЫВОДА
-// ==========================================
 const catalogList = document.querySelector("#catalog-list");
 const statusText = document.querySelector("#status");
 const searchInput = document.querySelector("#search");
 
 function renderCatalog(items) {
-    catalogList.replaceChildren();
-
-    for (const item of items) {
-        const card = document.createElement("article");
-        card.className = "card";
-
-        const title = document.createElement("h2");
-        title.textContent = item.name;
-
-        const specs = document.createElement("p");
-        specs.textContent = item.specs;
-
-        const description = document.createElement("p");
-        description.textContent = item.description;
-
-        card.append(title, specs, description);
-        catalogList.append(card);
-    }
+    catalogList.innerHTML = "";
 
     if (items.length === 0) {
         statusText.textContent = "Ничего не найдено";
-    } else {
-        statusText.textContent = "Показано: " + items.length + " из " + catalog.length;
+        return;
     }
+
+    statusText.textContent = "Найдено материалов: " + items.length;
+
+    items.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+            <h2>${item.name}</h2>
+            <p>${item.specs}</p>
+            <p><strong>${item.desc}</strong></p>
+        `;
+        catalogList.append(card);
+    });
 }
 
-// ==========================================
-// 4. ВОССТАНОВЛЕНИЕ ПОИСКА И ЗАПУСК
-// ==========================================
-// Проверяем, есть ли сохраненный запрос в localStorage
+// Восстановление поиска
 const savedQuery = localStorage.getItem("catalogSearchQuery");
-if (savedQuery !== null) {
+if (savedQuery) {
     searchInput.value = savedQuery;
-    renderCatalog(filterByText(catalog, savedQuery));
+    renderCatalog(catalog.filter(i => i.name.toLowerCase().includes(savedQuery.toLowerCase())));
 } else {
     renderCatalog(catalog);
 }
 
-// Обработчик ввода в поиск
+// Обработка поиска
 searchInput.addEventListener("input", function() {
-    const query = searchInput.value;
-    // Сохраняем запрос
+    const query = searchInput.value.toLowerCase();
     localStorage.setItem("catalogSearchQuery", query);
-    // Фильтруем и выводим
-    const found = filterByText(catalog, query);
-    renderCatalog(found);
+    renderCatalog(catalog.filter(i => i.name.toLowerCase().includes(query)));
 });

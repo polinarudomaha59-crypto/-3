@@ -1,55 +1,30 @@
-// =====================================================================
-// 1. НАСТРОЙКИ (Цена за игру и доставка)
-// =====================================================================
-const unitValue = 1500; // Цена за 1 игру
-const extraValue = 300; // Доставка
+const unitValue = 100; // Условная польза за 1 кг
+const extraValue = 50; // Бонус
 
-// Функция расчета
-function getResult(quantityText, unitValue, extraValue) {
-    // Проверка на пустоту
-    if (quantityText.trim() === "") {
-        return "Укажите количество";
-    }
+function getResult(quantityText) {
+    if (quantityText.trim() === "") return "Укажите количество";
 
     const quantity = Number(quantityText);
+    if (isNaN(quantity)) return "Введите число";
+    if (quantity <= 0 || !Number.isInteger(quantity)) return "Нужно положительное целое количество";
 
-    // Проверка на число
-    if (isNaN(quantity)) {
-        return "Введите число";
-    }
-
-    // Проверка на положительное целое
-    if (quantity <= 0 || !Number.isInteger(quantity)) {
-        return "Нужно положительное целое количество";
-    }
-
-    // Расчет
     const total = quantity * unitValue + extraValue;
-    return "Итог: " + total + " руб.";
+    return "Итог: " + total + " баллов пользы.";
 }
 
-// =====================================================================
-// 2. ОБРАБОТКА ФОРМЫ
-// =====================================================================
 const form = document.querySelector("#orderForm");
 const result = document.querySelector("#result");
 
-// Очищаем старый результат при любом изменении в форме
+// Очистка при вводе
 form.addEventListener("input", function() {
     result.textContent = "";
 });
 
-// Обработка отправки
 form.addEventListener("submit", function(event) {
-    event.preventDefault(); // Отменяем перезагрузку страницы
-
+    event.preventDefault();
     const quantityText = document.querySelector("#quantity").value;
-
     const select = document.querySelector("#item");
     const itemName = select.options[select.selectedIndex].text;
 
-    const message = getResult(quantityText, unitValue, extraValue);
-
-    // Выводим результат
-    result.textContent = itemName + ". " + message;
+    result.textContent = itemName + ". " + getResult(quantityText);
 });

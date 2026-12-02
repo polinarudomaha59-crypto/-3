@@ -3,127 +3,53 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Заказ настольных игр</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экопункт · Расчёт пользы</title>
 
-    <!-- Подключение PWA -->
     <link rel="manifest" href="./manifest.webmanifest">
     <meta name="theme-color" content="#b85c24">
 
-    <style>
-        body {
-            font-family: sans-serif;
-            background-color: #fdf6e3;
-            color: #333;
-            padding: 20px;
-            margin: 0;
-            max-width: 600px;
-        }
-        
-        header {
-            border-bottom: 2px solid #b85c24;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
-        
-        nav ul {
-            list-style: none;
-            padding: 0;
-            display: flex;
-            gap: 10px;
-        }
-        
-        nav a {
-            text-decoration: none;
-            color: #333;
-            padding: 5px 10px;
-            border: 1px solid #b85c24;
-            border-radius: 4px;
-        }
-        
-        nav a[aria-current="page"] {
-            background-color: #b85c24;
-            color: white;
-        }
-        
-        h2 {
-            border-left: 5px solid #b85c24;
-            padding-left: 10px;
-        }
-        
-        form {
-            background: #fff;
-            padding: 20px;
-            border: 1px solid #b85c24;
-            border-radius: 8px;
-        }
-        
-        label {
-            font-weight: bold;
-            display: block;
-            margin-bottom: 5px;
-        }
-        
-        select,
-        input[type="number"] {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #b85c24;
-            border-radius: 4px;
-            font-size: 16px;
-            margin-bottom: 15px;
-            box-sizing: border-box;
-        }
-        
-        button[type="submit"] {
-            background-color: #b85c24;
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            font-size: 16px;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        
-        button[type="submit"]:hover {
-            background-color: #9a4a1b;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
     <header>
+        <p>Экопункт</p>
         <nav>
             <ul>
                 <li><a href="index.html">Главная</a></li>
-                <li><a href="catalog.html">Каталог</a></li>
-                <li><a href="form.html" aria-current="page">План сдачи</a></li>
+                <li><a href="catalog.html">Каталог отходов</a></li>
+                <li><a href="form.html" aria-current="page">Расчёт пользы</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <h2>Оформление заказа</h2>
+        <h1>Рассчитай свой вклад</h1>
+        <p>Укажи вид отходов и количество сданных килограммов.</p>
 
         <form id="orderForm">
-            <label for="item">Позиция:</label>
+            <label for="item">Вид отходов:</label>
             <select id="item" required>
-                <option value="item1">Настольная игра 'Каркассон'</option>
-                <option value="item2">Настольная игра 'Колонизаторы'</option>
-                <option value="item3">Настольная игра 'Диксит'</option>
+                <option value="plastic">Пластик</option>
+                <option value="paper">Бумага и картон</option>
+                <option value="glass">Стекло</option>
+                <option value="metal">Металл</option>
+                <option value="battery">Батарейки</option>
             </select>
-            <br>
 
-            <label for="quantity">Количество:</label>
-            <input id="quantity" type="number" min="1" step="1" required>
-            <br>
+            <label for="quantity">Количество, кг:</label>
+            <input id="quantity" type="number" min="1" step="1" placeholder="Например, 5" required>
 
-            <button type="submit">Рассчитать</button>
+            <button type="submit" class="btn">Рассчитать</button>
 
-            <!-- Сюда будет выводиться результат -->
             <p id="result" role="status" aria-live="polite" style="font-weight: bold; color: #b85c24; margin-top: 15px;"></p>
         </form>
     </main>
+
+    <footer>
+        <p>© 2026 Экопункт</p>
+    </footer>
 
     <script src="form.js" defer></script>
 

@@ -4,75 +4,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Экопункт — главная</title>
-</head>
-<link rel="stylesheet" href="style.css">
-<meta name="theme-color" content="#b85c24">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-</head>
+    <title>Экопункт · Главная</title>
 
+    <!-- Подключение PWA -->
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="theme-color" content="#b85c24">
+
+    <!-- Подключение общих стилей -->
+    <link rel="stylesheet" href="style.css">
+</head>
 
 <body>
-
-    <header class="header">
-        <div class="container">
-            <h1>Экопункт</h1>
-            <p class="subtitle">Сдай отходы правильно — сохрани природу</p>
-            <p>Учебная версия 1</p>
-
-            <nav>
-                <a href="index.html">Главная</a>
-                <a href="catalog.html">Каталог отходов</a>
-                <a href="form.html">Расчёт пользы</a>
-            </nav>
-        </div>
+    <header>
+        <p>Экопункт</p>
+        <nav>
+            <ul>
+                <li><a href="index.html" aria-current="page">Главная</a></li>
+                <li><a href="catalog.html">Каталог отходов</a></li>
+                <li><a href="form.html">Расчёт пользы</a></li>
+            </ul>
+        </nav>
     </header>
 
-    <main class="container">
-        <section class="hero">
-            <h2>Добро пожаловать в «Экопункт»</h2>
-            <p>
-                Здесь можно узнать, как правильно сортировать отходы, найти подходящий контейнер и рассчитать пользу от сдачи вторсырья.
-            </p>
-            <a class="button" href="catalog.html">Открыть каталог</a>
-        </section>
+    <main>
+        <p>Сдай отходы правильно — сохрани природу</p>
+        <p><strong>Учебная версия 1</strong></p>
 
-        <section class="cards">
-            <article class="card">
-                <div class="icon">♻️</div>
-                <h3>Сортируй</h3>
-                <p>Разделяй пластик, бумагу, стекло и металл.</p>
-            </article>
+        <h1>Добро пожаловать в «Экопункт»</h1>
+        <p>Здесь можно узнать, как правильно сортировать отходы, найти подходящий контейнер и рассчитать пользу от сдачи вторсырья.</p>
+        <a class="btn" href="catalog.html">Открыть каталог</a>
 
-            <article class="card">
-                <div class="icon">🌱</div>
-                <h3>Сохраняй природу</h3>
-                <p>Переработка помогает уменьшить количество отходов.</p>
-            </article>
+        <article class="card">
+            <h2>Сортируй</h2>
+            <p>Разделяй пластик, бумагу, стекло и металл.</p>
+            <img src="./images/item1.png" alt="Сортировка мусора">
+        </article>
 
-            <article class="card">
-                <div class="icon">📊</div>
-                <h3>Считай результат</h3>
-                <p>Узнай, сколько отходов ты отправил на переработку.</p>
-            </article>
-        </section>
+        <article class="card">
+            <h2>Сохраняй природу</h2>
+            <p>Переработка помогает уменьшить количество отходов.</p>
+            <img src="./images/icon-192.png" alt="Природа">
+        </article>
+
+        <article class="card">
+            <h2>Считай результат</h2>
+            <p>Узнай, сколько отходов ты отправил на переработку.</p>
+            <a class="btn" href="form.html">Перейти к расчёту</a>
+        </article>
     </main>
 
     <footer>
         <p>© 2026 Экопункт</p>
     </footer>
 
-    <script src="app.js"></script>
+    <!-- Регистрация Service Worker -->
     <script>
         if ("serviceWorker" in navigator) {
-            navigator.serviceWorker.register("./sw.js")
-                .then(() => console.log("Service Worker запущен"))
-                .catch((error) => console.error("Ошибка Service Worker:", error));
+            navigator.serviceWorker.register("./sw.js").catch((error) => {
+                console.error("Не удалось зарегистрировать service worker:", error);
+            });
         }
     </script>
-
 </body>
 
 </html>
